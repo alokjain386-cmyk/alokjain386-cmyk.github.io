@@ -104,6 +104,8 @@ html.obo body>*:not(#onb):not(#lk){visibility:hidden!important}
 #det.cmp .xt{display:none}.mrt{margin:6px 0}
 html.kapp #acct{display:none}
 .tdt{background:none;border:0;font-size:1.1rem;padding:0 8px 0 0;color:#7B5A28}.tdy .tdsum{display:none;font-weight:600;color:#3D2A18}.tdy.col{padding:8px 14px}.tdy.col>:not(.tdh){display:none}.tdy.col .tdsum{display:inline}.tdy.col .tdh>span:last-child{display:none}#tdy.col~#lcb{display:none}
+a.pj{color:var(--ac);text-decoration:underline;font-weight:700}.pmu{display:block;font-size:.86rem;color:#8A4308;margin-top:1px}.pmb{background:#FFF3D6;border:1px solid #E3A32C;border-radius:10px;padding:6px 10px;margin:8px 0}.pmb>div+div{margin-top:4px}
+#pjd{position:fixed;inset:0;z-index:9450;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}.pjb{background:var(--bg);color:var(--fg);border-radius:16px;padding:18px;max-width:420px;width:100%;max-height:90vh;overflow:auto}.pjb h3{margin:0 0 4px;color:var(--ac)}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kl" viewBox="0 0 512 512"><defs><linearGradient id="klg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFAE4D"/><stop offset="1" stop-color="#D4540A"/></linearGradient>
 <mask id="klm"><rect width="512" height="512" fill="#fff"/><circle cx="296" cy="232" r="84" fill="#000"/></mask></defs>
 <rect width="512" height="512" rx="116" fill="url(#klg)"/>
@@ -176,7 +178,7 @@ html.kapp #acct{display:none}
 <button id="geo">Use my location</button>
 <label>Month names<select id="pm"><option value="a">Amanta</option><option value="p">Purnimanta</option></select></label>
 </div></div>
-<div id="shw" style="margin-top:12px"><b data-t="Sections to show">Sections to show</b> <button id="shc" data-t="Hide all">Hide all</button> <button id="sha" data-t="Show all">Show all</button>
+<div id="kaset" style="margin-top:12px"><b>Assistant</b><p class="note" style="margin:2px 0 0">The 💬 assistant answers Panchang questions and sets reminders on this device, free and offline. For open-ended chat, paste the address of your AI server here (optional).</p><div class="bar" style="border:0;padding:6px 0 0;background:none"><label>AI server address<input id="kaurl" placeholder="https://…workers.dev" style="width:230px"></label><button id="kaurs">Save</button></div></div><div id="shw" style="margin-top:12px"><b data-t="Sections to show">Sections to show</b> <button id="shc" data-t="Hide all">Hide all</button> <button id="sha" data-t="Show all">Show all</button>
 <div class="bar" style="border:0;padding:6px 0 0;background:none" id="shl"></div><p class="note" style="margin:4px 0 0">The calendar and Settings always stay. Hidden sections still work in the background, so alarms and reminders will still ring.</p></div>
 <p class="note">"Match my device" follows your phone or computer's light and dark setting automatically. Pictures are shrunk and saved in this browser. Your own sounds must be under 1 MB. Alarms repeat the ringtone until you dismiss them; reminders play the reminder sound once. Your device's own notification banner keeps its system sound.</p></details>
 <section class="cm" id="ab"><h3>About kalaNDR</h3><p class="note" style="margin:4px 0 0">A Panchang engine, not a date list. Tithi, paksha, nakshatra, moon shape and festival dates are calculated from the sky above the location you pick.</p><p class="note" style="margin:8px 0 0"><a href="privacy.html">Privacy Policy</a> &middot; <a href="delete.html">Delete my account and data</a></p></section><p class="note">Method: sidereal positions with Lahiri ayanamsa. A day takes the tithi running at the reference time its festival rule uses: sunrise, midday, pradosh (sunset + 40 min), midnight or moonrise. If a tithi spans two days the first day is shown; a skipped tithi (kshaya) falls on the day it is skipped. Sankranti is the day the Sun changes sign in daylight, or the following day if it changes at night. Adhika months carry no festivals. Smarta-style rules are used, so Vaishnava Ekadashi, Tamil, Bengali, Malayali and other regional calendars can differ. Regional, national and community festivals follow common practice for the state or community you choose; Islamic dates are calculated and can differ by a day with local moon sighting; state festivals tied to the solar calendar (Pongal, Vishu, Bihu and others) use the Sankranti rule above. Check important dates against a published Panchang.</p>
@@ -689,6 +691,7 @@ const rawOrder=(key,len,cy)=>[...Array(len).keys()].sort((x,y)=>mixh(key+"|"+cy+
 function deckOrder(key,len,cy){const o=rawOrder(key,len,cy);if(cy>0&&len>2){const pv=rawOrder(key,len,cy-1)[len-1];if(o[0]===pv){const t=o[0];o[0]=o[1];o[1]=t}}return o}
 function deckPick(key,len,n){const dn=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),cy=Math.floor(dn/len);return deckOrder(key,len,cy)[dn-cy*len]}
 function renderDC(){const box=$("#dc");if(!box)return;const n=rdDate(),today=lds(n),wd=n.getDay(),per=ME&&ME.dob,key=per?(ME.name||"")+ME.dob+ME.tob:"guest",ti=deckPick(key+"tarot",22,n),rv=hash(key+today+"rev")%3===0,cd=TAROT[ti],an=ANGEL[deckPick(key+"angel",ANGEL.length,n)],ar=ARCH[wd];
+if(!per){box.innerHTML=`<h3>${T("Today's cards")}</h3><p style="margin:6px 0">Your tarot and angel cards are drawn for you personally. Add your birth details once and today's draw appears here.</p><p style="margin:6px 0"><button id="dcgo">Add my birth details</button></p><b>${T("Mantra and remedy")}</b><p style="margin:2px 0">${MANTRA[wd]} (${DEITY[wd]}), 11 or 108 times. ${REM[wd]}</p>`;return}
 box.innerHTML=`<h3>${T("Today's cards")}</h3><p style="margin:2px 0 6px">${rdNav()}</p><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><div class="tcard${rv?" rv":""}" role="img" aria-label="${cd[0]}${rv?", reversed":""}"><span>${ROM[ti]}</span></div>
 <div style="flex:1;min-width:220px"><b>${T("Tarot card of the day")}: ${cd[0]}${rv?" ("+T("Reversed")+")":""}</b><p style="margin:2px 0 8px">${rv?cd[2]:cd[1]}</p>
 <b>${T("Angel reading")}: ${an[0]}</b><p style="margin:2px 0">${an[1]}</p><p style="margin:2px 0 8px">Archangel ${ar[0]} (${n.toLocaleDateString(loc(),{weekday:"long"})}): ${ar[1]}</p>
@@ -1039,7 +1042,7 @@ function paintLC(){const P=regProf(),box=q$("#lcb"),sec=q$("#lcl");const setup=!
 if(box){if(setup)box.innerHTML='📍 Set your state and community to see local festivals. <button id="lcs">Set up</button>';else{const nx=LC.list.find(z=>z[2]==="reg"||z[2]==="com")||LC.list[0];box.innerHTML=nx?`<span class="lcb1">Next for you:</span> <b>${X(fn(nx[1]))}</b> · ${dstr(nx[0],{weekday:"short",day:"numeric",month:"short"})} · ${rel(nx[0])}`:(LC.done?"":"Looking for festivals near you…")}box.hidden=!box.innerHTML}
 if(sec){const lim=sec.dataset.all==="1"?400:120,items=LC.list.filter(z=>z[0]<todayC()+lim*D);const head=`<h3>Near you &amp; your community</h3>`;
 if(setup){sec.innerHTML=head+'<p class="note" style="margin:4px 0">Set your state and community once, and your local festivals appear here.</p><button id="lcs">Set up now</button>';return}
-sec.innerHTML=head+`<p class="note" style="margin:4px 0 6px">📍 your region · ✦ your community · 🏛 official holiday${LC.done?"":" · still looking…"}</p><ul class="ql">${items.map(z=>`<li><span><b>${dstr(z[0],{weekday:"short",day:"numeric",month:"short"})}</b> ${X(fn(z[1]))} <small style="color:var(--mu)">· ${rel(z[0])}</small></span><button data-lcgo="${z[0]}" aria-label="Open this day">Open</button></li>`).join("")||"<li>Nothing found yet.</li>"}</ul>${sec.dataset.all==="1"?"":'<button id="lcm" style="margin-top:6px">Show the whole year</button>'}`}}
+sec.innerHTML=head+`<p class="note" style="margin:4px 0 6px">📍 your region · ✦ your community · 🏛 official holiday${LC.done?"":" · still looking…"}</p><ul class="ql">${items.map(z=>`<li><span><b>${dstr(z[0],{weekday:"short",day:"numeric",month:"short"})}</b> ${pjLink(z[0],z[1])} <small style="color:var(--mu)">· ${rel(z[0])}</small>${pjLine(z[0],z[1])}</span><button data-lcgo="${z[0]}" aria-label="Open this day">Open</button></li>`).join("")||"<li>Nothing found yet.</li>"}</ul>${sec.dataset.all==="1"?"":'<button id="lcm" style="margin-top:6px">Show the whole year</button>'}`}}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-lcgo]");if(g){const c=+g.dataset.lcgo,t=new Date(c);y=t.getUTCFullYear();mo=t.getUTCMonth();sel=c;const h=document.querySelector('#tb button[data-tab="home"]');if(h)h.click();render();try{detail(c,true)}catch(x){}return}
 if(e.target.id==="lcm"){q$("#lcl").dataset.all="1";paintLC()}});
 function mount(){const h=q$("#pg-home"),f=q$("#pg-fest");if(h&&!q$("#lcb")){const d=document.createElement("div");d.id="lcb";d.className="lcbx";d.hidden=true;const m=q$("#msg");h.insertBefore(d,m?m.nextSibling:h.firstChild)}
@@ -1114,7 +1117,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=q$("#shd");
 // ---- follow my location (updates region when enabled) ----
 const geoBtn=q$("#geo");if(geoBtn)geoBtn.addEventListener("click",()=>{if(!(ST.rgDone&&ST.reg&&ST.reg.follow!==false)||!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(async p=>{const r=await regionFromCoords(p.coords.latitude,p.coords.longitude);if(r.cc&&(r.cc!==ST.reg.cc||(r.cc==="IN"&&r.st&&r.st!==ST.reg.st))){ST.reg=Object.assign({},ST.reg,{cc:r.cc,st:r.cc==="IN"?(r.st||ST.reg.st):""});profileChanged()}},()=>{},{timeout:9000,maximumAge:6e5})});
 // ---- start ----
-function boot(){mount();ensureCard();sumSet();sumBackup();paintLC();checkLock();try{onbMaybe();tabsVis()}catch(e){}try{ntMount();planSync(3000)}catch(e){}try{setGroups();fsMount();todayCard();compactDet();upMount();upNudge()}catch(e){}const go=()=>rescan();("requestIdleCallback"in window)?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1200);
+function boot(){mount();ensureCard();sumSet();sumBackup();paintLC();checkLock();try{onbMaybe();tabsVis()}catch(e){}try{ntMount();planSync(3000)}catch(e){}try{setGroups();fsMount();todayCard();compactDet();pjRebuild();pjDet();upMount();upNudge()}catch(e){}const go=()=>rescan();("requestIdleCallback"in window)?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1200);
 let tm=0;const again=()=>{clearTimeout(tm);tm=setTimeout(rescan,900)};["#city","#lat","#lon","#tz"].forEach(s=>{const e=q$(s);if(e)e.addEventListener("change",again)});if(geoBtn)geoBtn.addEventListener("click",()=>setTimeout(again,3000))}
 // ---- welcome tour (intro) and first-run setup ----
 const INTRO_VIDEO="";/* put a video file name or link here (for example "intro.mp4") to play a real video instead of the animated tour */
@@ -1225,7 +1228,7 @@ det.classList.toggle("cmp",!detOpen);const b=det.querySelector("#mrb");if(b)b.te
 function fsMount(){const pg=q$("#pg-fest");if(!pg||q$("#fsr"))return;const s=document.createElement("section");s.className="cm";s.id="fsr";s.innerHTML='<h3>Find a festival</h3><div class="bar" style="border:0;padding:6px 0 0;background:none"><label>Name<input id="fsq" placeholder="Karva Chauth, Diwali, Eid…" style="width:210px" autocomplete="off"></label><button id="fsg">Search</button></div><div id="fso"></div>';pg.prepend(s)}
 let fsTok=0;async function fsRun(){const qq=q$("#fsq").value.trim().toLowerCase(),o=q$("#fso");if(qq.length<2){o.innerHTML="";return}const tok=++fsTok,res=[],c0=todayC(),N=400;o.innerHTML='<p class="note">Searching the next 13 months…</p>';let i=0;
 while(i<N){const t0=performance.now();while(i<N&&performance.now()-t0<22){const c=c0+i*D;try{for(const z of fest(L,c)){if(z.toLowerCase().includes(qq)||fn(z).toLowerCase().includes(qq))res.push([c,z])}}catch(e){}i++}await new Promise(r=>setTimeout(r,0));if(tok!==fsTok)return}
-o.innerHTML=res.length?`<ul class="ql">${res.slice(0,12).map(z=>`<li><span><b>${dstr(z[0],{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</b> ${X(fn(z[1]))} <small style="color:var(--mu)">· ${rel(z[0])}</small></span><button data-lcgo="${z[0]}">Open</button></li>`).join("")}</ul>`:'<p class="note">Nothing matched in the next 13 months. Try part of the name.</p>'}
+o.innerHTML=res.length?`<ul class="ql">${res.slice(0,12).map(z=>`<li><span><b>${dstr(z[0],{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</b> ${pjLink(z[0],z[1])} <small style="color:var(--mu)">· ${rel(z[0])}</small>${pjLine(z[0],z[1])}</span><button data-lcgo="${z[0]}">Open</button></li>`).join("")}</ul>`:'<p class="note">Nothing matched in the next 13 months. Try part of the name.</p>'}
 let ipr=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ipr=e;insMount()});
 function insMount(){if(!ipr||q$("#ins")||ST.insHide||matchMedia("(display-mode: standalone)").matches||document.documentElement.classList.contains("play"))return;const a=q$("#tdy")||q$("#lcb");if(!a)return;const d=document.createElement("div");d.id="ins";d.className="upbn";d.innerHTML='<span class="upst">📲</span><span class="upt"><b>Install kalaNDR</b><br><small>Add it to your home screen. Works offline.</small></span><button id="insgo">Install</button><button class="upcl" id="insx" aria-label="Hide">×</button>';a.after(d)}
 function setGroups(){const st=q$("#st");if(!st||q$("#locd"))return;st.removeAttribute("open");let prev=st;
@@ -1264,6 +1267,187 @@ navigator.canShare=()=>true;navigator.share=async d=>{if(d&&d.files&&d.files.len
 {const l1=renderList;renderList=function(){const r=l1.apply(this,arguments);planSync(800);return r}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)planSync(1200)});
 
+// ---- v40: puja muhurat for major festivals ----
+const PMS=[
+[/Diwali|Lakshmi Puja/,["pradosh"],"Lakshmi and Ganesh puja is done in Pradosh Kaal, best while a fixed (sthir) lagna is running. Your priest can give the exact lagna window."],
+[/Dhanteras/,["pradosh"],"Worship Dhanvantari and Lakshmi in Pradosh Kaal. Light a diya for Yama at the door after sunset."],
+[/Narak Chaturdashi|Choti Diwali|Kali Chaudas/,["abhyang","nishita"],"Abhyang snan (oil bath) before sunrise. Kali puja is at Nishita Kaal."],
+[/Govardhan/,["pratah","sayahna"],"Govardhan puja and Annakut are done in the morning or in the evening window."],
+[/Bhai Dooj/,["aparahna"],"The tika ceremony is best in the afternoon (Aparahna)."],
+[/Chhath/,["sandhya","usha"],"Sandhya Arghya is offered to the setting Sun. Usha Arghya follows at sunrise the next morning."],
+[/Karva Chauth/,["kc","moon"],"Puja is done after sunset. The fast is opened after the Moon rises, with arghya to the Moon."],
+[/Ganesh Chaturthi/,["madhyahna"],"Install and worship Ganesha at midday (Madhyahna), the time of his birth."],
+[/Anant Chaturdashi/,["purvahna"],"Anant puja is done in the morning (Purvahna)."],
+[/Janmashtami/,["nishita"],"Krishna's birth is celebrated at midnight (Nishita Kaal)."],
+[/Ram Navami/,["madhyahna"],"Rama's birth is marked at midday (Madhyahna)."],
+[/Hanuman Jayanti/,["pratah"],"Worship Hanuman at sunrise, the time of his birth."],
+[/Maha Shivaratri/,["nishita","prahar"],"Worship Shiva at Nishita Kaal. Some devotees offer puja in all four prahars of the night."],
+[/Navratri begins|Ghatasthapana/,["ghata","abhijit"],"Install the kalash (Ghatasthapana) in the first third of the day. Abhijit Muhurat is the fallback."],
+[/Durga Ashtami|Maha Ashtami|Maha Navami/,["purvahna","aparahna"],"Durga puja and kanya pujan are usually done in the morning."],
+[/Dussehra|Vijayadashami/,["aparahna","vijay"],"Shastra puja and Vijayadashami are observed in the afternoon (Aparahna), with Vijay Muhurat as the best window."],
+[/Sharad Purnima/,["nishita","moon"],"Kojagari Lakshmi puja is at midnight. Keep kheer under the Moon after moonrise."],
+[/Dev Uthani|Tulsi Vivah/,["pradosh"],"Dev Uthani puja and Tulsi Vivah are done in the evening (Pradosh Kaal)."],
+[/Kartik Purnima/,["brahma","pradosh"],"Holy dip before sunrise, and deep daan (lamps) in the evening."],
+[/Vasant Panchami/,["purvahna"],"Saraswati puja is done in the morning (Purvahna)."],
+[/Holika Dahan/,["pradosh"],"Light the Holika fire in Pradosh Kaal. Avoid Bhadra if it is running; check your local panchang."],
+[/Raksha Bandhan/,["aparahna"],"Tie the rakhi in the afternoon (Aparahna) and avoid Bhadra Kaal; check your local panchang for Bhadra."],
+[/Guru Purnima/,["purvahna"],"Vyasa puja and guru vandana in the morning."],
+[/Akshaya Tritiya/,["purvahna"],"Lakshmi and Vishnu puja and buying gold are best in the morning (Purvahna)."],
+[/Nag Panchami/,["purvahna"],"Nag puja is done in the morning."],
+[/Ugadi|Gudi Padwa/,["pratah"],"Hoist the gudi and begin the day at sunrise."],
+[/Makar Sankranti/,["purvahna"],"Holy bath, daan and Surya puja in the morning."],
+[/Pongal/,["pratah"],"Boil the first pongal at sunrise and offer it to the Sun."],
+[/^Holi$/,["purvahna"],"Play with colours after the Holika Dahan, from the morning onwards."],
+[/Hartalika Teej/,["pratah","pradosh"],"Shiva-Parvati puja is done in the morning or in Pradosh Kaal."],
+[/Hariyali Teej|Kajari Teej/,["pradosh"],"Worship Parvati and Shiva in the evening (Pradosh Kaal)."],
+[/Sheetala Ashtami/,["pratah"],"Offer puja to Sheetala Mata in the early morning."],
+[/Mesha Sankranti|Vaisakhi|Baisakhi|Vishu/,["pratah"],"Begin the day early with a bath, puja and offerings for the new solar year."],
+[/Sarva Pitru Amavasya|Pitru Amavasya/,["abhijit","aparahna"],"Tarpan and shraddha are best at Kutup or Aparahna time (around midday to afternoon)."],
+[/Lohri/,["pradosh"],"Light the Lohri bonfire in the evening after sunset."],
+[/Pradosh Vrat/,["pradosh"],"Shiva puja is done in Pradosh Kaal, the evening twilight."],
+[/Sankashti/,["moon"],"Break the fast with arghya to the Moon after moonrise."]];
+const PMK={
+pratah:(x)=>[x.sr,x.sr+x.dl/5,"Pratah (early morning)"],
+purvahna:(x)=>[x.sr,x.sr+2*x.dl/5,"Purvahna (morning)"],
+madhyahna:(x)=>[x.sr+2*x.dl/5,x.sr+3*x.dl/5,"Madhyahna (midday)"],
+aparahna:(x)=>[x.sr+3*x.dl/5,x.sr+4*x.dl/5,"Aparahna (afternoon)"],
+sayahna:(x)=>[x.sr+4*x.dl/5,x.ss,"Sayahna (evening)"],
+pradosh:(x)=>[x.ss,x.ss+144*6e4,"Pradosh Kaal"],
+kc:(x)=>[x.ss+6e4*0,x.ss+76*6e4,"Puja muhurat (after sunset)"],
+nishita:(x)=>[x.ss+7*x.nt/15,x.ss+8*x.nt/15,"Nishita Kaal (midnight)"],
+abhijit:(x)=>[x.sr+7*x.dl/15,x.sr+8*x.dl/15,"Abhijit Muhurat"],
+vijay:(x)=>[x.sr+10*x.dl/15,x.sr+11*x.dl/15,"Vijay Muhurat"],
+brahma:(x)=>[x.sr-96*6e4,x.sr-48*6e4,"Brahma Muhurat (before sunrise)"],
+abhyang:(x)=>[x.sr-96*6e4,x.sr,"Abhyang snan (before sunrise)"],
+ghata:(x)=>[x.sr,x.sr+x.dl/3,"Ghatasthapana (first third of the day)"],
+sandhya:(x)=>[x.ss-30*6e4,x.ss,"Sandhya Arghya (sunset)"],
+usha:(x)=>[x.nsr,x.nsr+30*6e4,"Usha Arghya (next sunrise)"],
+moon:(x)=>x.mr?[x.mr,x.mr+30*6e4,"Moonrise (arghya)"]:null};
+const pmCache=new Map();
+function pmCtx(c){const k=(L&&L.name)+"|"+c;if(pmCache.has(k))return pmCache.get(k);const d=day(L,c),n=day(L,c+D),x={sr:d.sr,ss:d.ss,dl:d.ss-d.sr,nt:n.sr-d.ss,nsr:n.sr,mr:d.mr};if(pmCache.size>400)pmCache.clear();pmCache.set(k,x);return x}
+const pmName=s=>String(s).replace(/\s*[📍✦🏛]\s*$/u,"").trim();
+function pmFind(name){const nm=pmName(name);return PMS.find(r=>r[0].test(nm))||null}
+function pmCalc(c,name){const r=pmFind(name);if(!r)return null;let x;try{x=pmCtx(c)}catch(e){return null}
+const win=[];for(const k of r[1]){if(k==="prahar"){for(let i=0;i<4;i++)win.push([x.ss+i*x.nt/4,x.ss+(i+1)*x.nt/4,"Prahar "+(i+1)+" of the night"]);continue}const w=PMK[k]&&PMK[k](x);if(w&&w[0]&&w[1])win.push(w)}
+if(!win.length)return null;
+const u=x.dl/8,nu=x.nt/8,wd=new Date(c).getUTCDay(),DS=[0,3,6,2,5,1,4][wd],NS=[5,1,4,0,3,6,2][wd],sl=[];for(let i=0;i<8;i++)sl.push({m:CHN[(DS+i)%7],a:x.sr+i*u,b:x.sr+(i+1)*u});for(let i=0;i<8;i++)sl.push({m:CHN[((NS-2*i)%7+7)%7],a:x.ss+i*nu,b:x.ss+(i+1)*nu});
+const good=[];for(const w of win)for(const s of sl){if(!CHG[s.m])continue;const a=Math.max(s.a,w[0]),b=Math.min(s.b,w[1]);if(b-a>=10*6e4&&!good.some(g=>g.m===s.m&&g.a===a))good.push({m:s.m,a,b})}
+return{win,good,note:r[2]}}
+const pmT=(a,b)=>tmf(a)+" – "+tmf(b);
+function pjLink(c,name){const r=pmFind(name);const t=X(fn(name));return r?`<a href="#puja" class="pj" data-pj="${c}" data-pn="${X(pmName(name))}">${t}</a>`:t}
+function pjLine(c,name){if(!pmFind(name))return"";try{const p=pmCalc(c,name);if(!p)return"";const w=p.win[0];return `<span class="pmu">🕉 Puja muhurat: ${p.win.length>1&&p.win[0][2].startsWith("Prahar")?"Nishita "+pmT(p.win[0][0],p.win[0][1]):pmT(w[0],w[1])}</span>`}catch(e){return""}}
+function pjOpen(c,name){const p=pmCalc(c,name);if(!p)return;const old=q$("#pjd");if(old)old.remove();const d=document.createElement("div");d.id="pjd";d.setAttribute("role","dialog");d.setAttribute("aria-label","Puja muhurat");
+const first=p.win[0],rem=new Date(first[0]-15*6e4),hm=pad(rem.getHours())+":"+pad(rem.getMinutes());
+d.innerHTML=`<div class="pjb"><h3>${X(pmName(name))}</h3><p class="note" style="margin:0 0 8px">${dstr(c,{weekday:"long",day:"numeric",month:"long",year:"numeric"})} · ${X(L.name)}</p><p style="margin:6px 0"><b>Puja muhurat</b></p><ul class="ql">${p.win.map(w=>`<li><span><b>${pmT(w[0],w[1])}</b><br><small>${X(w[2])}</small></span></li>`).join("")}</ul>${p.good.length?`<p style="margin:10px 0 4px"><b>Good Choghadiya inside</b></p><p style="margin:0">${p.good.map(g=>`<span class="ch g">${g.m} ${pmT(g.a,g.b)}</span>`).join(" ")}</p>`:""}<p style="margin:10px 0 0">${X(p.note)}</p><p class="note" style="margin:8px 0 0">Calculated for ${X(L.name)} from sunrise and sunset. For exact lagna-based timing, check with your priest or a published panchang.</p><p style="margin:12px 0 0"><button id="pjrm" data-c="${c}" data-t="${hm}" data-n="${X(pmName(name))}">⏰ Remind me 15 min before</button> <button id="pjx">Close</button></p><span id="pjm" class="note" role="status"></span></div>`;document.body.append(d)}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-pj]");if(a){e.preventDefault();pjOpen(+a.dataset.pj,a.dataset.pn);return}
+const b=e.target.closest("button");if(!b)return;if(b.id==="pjx"){const d=q$("#pjd");if(d)d.remove()}else if(b.id==="pjrm"){const dt=new Date(+b.dataset.c);addItem({type:"task",title:"Puja muhurat: "+b.dataset.n,time:b.dataset.t,date:dt.toISOString().slice(0,10),rep:"once",hindu:false});const m=q$("#pjm");if(m)m.textContent="Reminder added to your reminders list."}});
+function pjRebuild(){try{const ul=q$("#fl");if(!ul||typeof y==="undefined")return;const first=Date.UTC(y,mo,1),n=new Date(Date.UTC(y,mo+1,0)).getUTCDate(),out=[];
+for(let i=0;i<n;i++){const c=first+i*D;const f=fest(L,c).filter(z=>!VN.has(z));if(!f.length)continue;out.push(`<li><span><b>${dstr(c,{weekday:"short",day:"numeric",month:"short"})}</b> ${f.map(z=>pjLink(c,z)).join(", ")}${f.map(z=>pjLine(c,z)).join("")}</span></li>`)}
+ul.innerHTML=out.join("")||"<li>No festivals found this month.</li>"}catch(e){}}
+function pjDet(){const det=q$("#det");if(!det||typeof sel==="undefined"||sel==null)return;det.querySelector(".pmb")&&det.querySelector(".pmb").remove();const names=[...det.querySelectorAll("details>summary")].map(s=>s.textContent.trim()),rows=names.filter(n=>pmFind(n)).map(n=>`<div>${pjLink(sel,n)}${pjLine(sel,n)}</div>`);if(!rows.length)return;const h=det.querySelector(".dg");const b=document.createElement("div");b.className="pmb";b.innerHTML=rows.join("");if(h)h.after(b)}
+{const r2=render;render=function(){const r=r2.apply(this,arguments);pjRebuild();return r}}
+{const d2=detail;detail=function(){const r=d2.apply(this,arguments);try{pjDet()}catch(e){}return r}}
+
+document.addEventListener("click",e=>{if(e.target.id!=="dcgo")return;ME=Object.assign(ME||{},{edit:true,skip:false});try{renderMe()}catch(x){}const t=document.querySelector('#tb button[data-tab="me"]');if(t)t.click()});
+window.KALPM={find:pmFind,calc:pmCalc,rebuild:()=>{const ul=q$("#fl");const first=Date.UTC(y,mo,1);return [typeof y,typeof VN,typeof L,ul&&ul.id]},reb:pjRebuild};
+// ---- Module I: kalaNDR assistant (chat and voice) ----
+(function(){
+const MN=["january","february","march","april","may","june","july","august","september","october","november","december"],WD=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+const cD=(yy,m,d)=>Date.UTC(yy,m,d),iso=c=>new Date(c).toISOString().slice(0,10),todC=()=>{const n=new Date();return cD(n.getFullYear(),n.getMonth(),n.getDate())};
+function pDate(s){s=s.toLowerCase();const t=todC();let m;
+if(/\b(day after tomorrow|parso|परसों)\b/.test(s))return[t+2*D,"day after tomorrow"];
+if(/\b(tomorrow|kal|कल)\b/.test(s))return[t+D,"tomorrow"];if(/\b(yesterday)\b/.test(s))return[t-D,"yesterday"];if(/\b(today|aaj|आज)\b/.test(s))return[t,"today"];
+if(m=s.match(/\bin (\d{1,3}) days?\b/))return[t+ +m[1]*D,"in "+m[1]+" days"];
+if(m=s.match(/\b(20\d\d)-(\d\d)-(\d\d)\b/))return[cD(+m[1],m[2]-1,+m[3]),m[0]];
+const yy=new Date().getFullYear(),mr=MN.map(x=>x.slice(0,3)).join("|");
+let r=new RegExp("\\b(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s*)?("+mr+")[a-z]*\\.?(?:\\s*,?\\s*(20\\d\\d))?","i");
+if(m=s.match(r)){const mi=MN.findIndex(x=>x.startsWith(m[2].toLowerCase()));let Y=m[3]?+m[3]:yy,c=cD(Y,mi,+m[1]);if(!m[3]&&c<t)c=cD(Y+1,mi,+m[1]);return[c,m[0]]}
+r=new RegExp("\\b("+mr+")[a-z]*\\.?\\s*(\\d{1,2})(?:st|nd|rd|th)?(?:\\s*,?\\s*(20\\d\\d))?","i");
+if(m=s.match(r)){const mi=MN.findIndex(x=>x.startsWith(m[1].toLowerCase()));let Y=m[3]?+m[3]:yy,c=cD(Y,mi,+m[2]);if(!m[3]&&c<t)c=cD(Y+1,mi,+m[2]);return[c,m[0]]}
+if(m=s.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/)&&!/\d:\d/.test(s)){m=s.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);let Y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):yy,c=cD(Y,m[2]-1,+m[1]);if(!m[3]&&c<t)c=cD(Y+1,m[2]-1,+m[1]);return[c,m[0]]}
+if(m=s.match(new RegExp("\\b(?:next |this |on )?("+WD.join("|")+")\\b"))){const w=WD.indexOf(m[1]),cur=new Date(t).getUTCDay();let add=(w-cur+7)%7;if(add===0)add=7;return[t+add*D,m[0]]}
+return null}
+function pTime(s){s=s.toLowerCase();let m=s.match(/\b(?:at\s*)?(\d{1,2})(?::|\.)(\d{2})\s*(am|pm|a\.m\.|p\.m\.)?/)||s.match(/\b(?:at\s*)?(\d{1,2})()\s*(am|pm|a\.m\.|p\.m\.)/);
+if(!m)return null;let h=+m[1],mi=+(m[2]||0);const ap=(m[3]||"").replace(/\./g,"");if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;if(h>23||mi>59)return null;return["%02d:%02d".replace("%02d",String(h).padStart(2,"0")).replace("%02d",String(mi).padStart(2,"0")),m[0]]}
+function info(c){const d=day(L,c),t=tithi(d.sr),x=mon(d.sr),f=fest(L,c).map(fn),wd=new Date(c).getUTCDay(),u=(d.ss-d.sr)/8,rk=[8,2,7,5,6,4,3][wd],nk=((TRL&&TRL.n)||NAK)[Math.floor(moonL(d.sr)/(360/27))];
+return{d,t:pk(t).split(" ")[0]+" "+tname(t),m:ml(x,t),f,nk,sr:tmf(d.sr),ss:tmf(d.ss),rk:tmf(d.sr+(rk-1)*u)+" – "+tmf(d.sr+rk*u)}}
+const dl=c=>dstr(c,{weekday:"long",day:"numeric",month:"long"});
+function catOf(s){return/\b(mom|dad|son|wife|husband|family|mother|father|sister|brother|kids?)\b/.test(s)?"Family":/\b(doctor|health|medicine|hospital|checkup)\b/.test(s)?"Health":/\b(bought|purchased|paid|loan|rent|salary|emi|invest\w*)\b/.test(s)?"Money":/\b(trip|flight|travel|train|visa|hotel)\b/.test(s)?"Travel":/\b(meeting|office|work|client|project)\b/.test(s)?"Work":/\b(friend|party)\b/.test(s)?"Friends":/\b(home|house|flat|car|repair)\b/.test(s)?"Home":"Other"}
+function doAdd(a){const before=items.length;addItem({type:a.type,title:a.title,time:a.time||"09:00",date:a.date||"",cat:a.cat||"Other",yearly:!!a.yearly,rep:a.rep||"once",hindu:!!a.hindu});
+if(items.length>before){return true}return false}
+function add(s0){const s=s0.trim(),low=s.toLowerCase();let type=/\balarm|wake me\b/.test(low)?"alarm":/\bbirthday|bday\b/.test(low)?"bday":/\banniversary\b/.test(low)?"anniv":/(^|\b)(add (a )?note|note\b|remember that|i (bought|purchased))/.test(low)?"note":"task";
+const tm=pTime(s),dt=pDate(s);let t=s;[tm&&tm[1]&&tm[1],dt&&dt[1]].forEach(()=>{});
+if(tm)t=t.replace(new RegExp(tm[1].replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i"),"");if(dt)t=t.replace(new RegExp(dt[1].replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i"),"");
+t=t.replace(/^(please\s*)?(can you\s*)?(remind me( to| about)?|set (an? )?(alarm|reminder)( for| to)?|add (a |an )?(note|task|birthday|anniversary|reminder|alarm)( for| of| to| that)?|add |note( that)?[: ]?|wake me( up)?( at)?)/i,"").replace(/\b(on|at|for|by|to)\s*$/i,"").replace(/\s{2,}/g," ").replace(/^[\s,:-]+|[\s,:-]+$/g,"").replace(/\b(on|at)\s*$/i,"").trim();
+if(type==="alarm"&&!tm)return"What time should the alarm ring? Say for example: set an alarm at 6:30 am.";
+if(!t&&type!=="alarm")return"What should I remind you about? Say for example: remind me to call mom tomorrow at 5 pm.";
+if(type==="alarm"&&!t)t="Alarm";
+const c=dt?dt[0]:todC(),yearly=/every year|yearly|annual/.test(low)||type==="bday"||type==="anniv";
+const ok=doAdd({type,title:t[0].toUpperCase()+t.slice(1),time:tm?tm[0]:"09:00",date:type==="alarm"&&!dt?"":iso(c),cat:catOf(low),yearly:type==="note"?/every year|yearly|annual/.test(low):yearly});
+if(!ok)return"I could not save that. Please try again, or add it from the Me tab.";
+return type==="alarm"?"Done. Alarm set for "+(tm?tm[0]:"")+(dt?" on "+dl(dt[0]):"")+".":"Done. I added "+({bday:"the birthday",anniv:"the anniversary",note:"the note",task:"the reminder"}[type])+" \""+t+"\" for "+dl(c)+(type==="task"||type==="alarm"?" at "+(tm?tm[0]:"09:00"):"")+"."}
+function go(tab){const b=q$('#tb [data-tab="'+tab+'"]');if(b)b.click()}
+function nextFest(q,n){const c0=todC(),out=[];for(let i=0;i<420&&out.length<n;i++){const c=c0+i*D;try{for(const z of fest(L,c)){if(!q||z.toLowerCase().includes(q)||fn(z).toLowerCase().includes(q))out.push([c,fn(z)])}}catch(e){}}return out}
+function agenda(c){const d=day(L,c),t=tithi(d.sr),x=mon(d.sr);try{return itemsOn(c,t,x)}catch(e){return[]}}
+function local(text){const s=text.trim(),low=s.toLowerCase();let m;
+if(/^(hi|hello|hey|namaste|namaskar|नमस्ते)\b/.test(low))return"Namaste! I can tell you today's tithi, Rahu Kaal or festivals, and set reminders, alarms, birthdays and notes. What would you like?";
+if(m=low.match(/^(?:open|go to|show me|show|take me to)\s+(?:the\s+)?(home|festivals?|explore|me|settings?|my space)/)){const k=m[1][0]==="f"?"fest":m[1][0]==="e"?"exp":m[1][0]==="s"?"set":m[1][0]==="h"?"home":"me";go(k);return"Opening "+m[1]+"."}
+if(m=low.match(/(?:set|change|switch)\s+(?:my\s+)?(?:city|location|place)\s+to\s+(.+)/)){const nm=m[1].trim(),c=CITIES.find(z=>z[0].toLowerCase()===nm);if(c){ST.locManual=true;saveST();const o=q$("#city");o.value=c[0];o.dispatchEvent(new Event("change"));return"Location set to "+c[0]+"."}return"I do not have "+nm+" in my short city list. Open Settings → Location and enter its coordinates, or tap Use my location."}
+if(/\b(remind me|add (a |an )?(note|task|birthday|anniversary|reminder|alarm)|set (an? )?(alarm|reminder)|wake me|याद दिला)|^add\b|^note\b|^i (bought|purchased)\b/.test(low))return add(s);
+if(/\b(my (reminders|notes|tasks|birthdays|agenda)|what('?s| is) (on|planned|happening)|anything (on|planned))/.test(low)){const dt=pDate(s),c=dt?dt[0]:todC(),a=agenda(c);return a.length?"On "+dl(c)+": "+a.map(i=>ico(i)+" "+i.title+(noT(i)?"":" ("+i.time+")")).join(", ")+".":"Nothing is saved for "+dl(c)+"."}
+if(m=low.match(/(?:when is|when's|date of|date for|find)\s+(.+?)\??$/)){const q=m[1].replace(/\b(this year|next|the)\b/g,"").trim(),r=nextFest(q,3);return r.length?q[0].toUpperCase()+q.slice(1)+": "+r.map(z=>z[1]+" on "+dstr(z[0],{weekday:"short",day:"numeric",month:"short",year:"numeric"})).join("; ")+". Say \"open festivals\" for puja muhurat.":"I did not find \""+q+"\" in the next 13 months for "+L.name+"."}
+if(/\b(next|upcoming)\s+(festival|festivals|vrat|holiday)/.test(low)||/त्योहार/.test(low)){const r=nextFest("",5);return r.length?"Coming up: "+r.map(z=>z[1]+" ("+dstr(z[0],{day:"numeric",month:"short"})+")").join(", ")+".":"No festival found soon."}
+if(/\b(rahu|rahukaal|rahu kaal|sunrise|sunset|nakshatra|tithi|panchang|panchag|choghadiya|moon|what('?s| is) today|aaj|राहु|तिथि|पंचांग|नक्षत्र)/i.test(low)||/^(today|tomorrow)\b/.test(low)){const dt=pDate(s),c=dt?dt[0]:todC(),i=info(c);
+const when=c===todC()?"Today":dl(c);
+if(/rahu|राहु/.test(low))return"Rahu Kaal "+(c===todC()?"today":"on "+dl(c))+" in "+L.name+": "+i.rk+".";
+if(/sunrise|sunset/.test(low))return"In "+L.name+" on "+dl(c)+", sunrise is "+i.sr+" and sunset is "+i.ss+".";
+if(/nakshatra|नक्षत्र/.test(low))return when+"'s nakshatra is "+i.nk+".";
+return when+" ("+dl(c)+", "+L.name+"): "+i.t+", "+i.m+". Nakshatra "+i.nk+". Sunrise "+i.sr+", sunset "+i.ss+". Rahu Kaal "+i.rk+". "+(i.f.length?"Festival: "+i.f.join(", ")+".":"No festival.")}
+return null}
+// ---- optional AI brain: a small server that you run, set in Settings ----
+async function remote(text){const url=window.KAL_AI_URL||ST.aiUrl;if(!url)return null;try{const c=todC(),i=info(c),ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
+const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl.signal,body:JSON.stringify({text,history:hist.slice(-8),ctx:{place:L.name,today:dl(c),panchang:i.t+", "+i.m+", "+i.nk,rahu:i.rk,sunrise:i.sr,sunset:i.ss,festivals:i.f,upcoming:nextFest("",5).map(z=>z[1]+" "+iso(z[0])),agenda:agenda(c).map(z=>z.title)}})});clearTimeout(to);const j=await r.json();
+let out=j.reply||"";(j.actions||[]).forEach(a=>{if(a.type==="add"&&a.item){const ok=doAdd(a.item);if(!ok)out+=" (I could not save one item.)"}else if(a.type==="open")go(a.tab)});return out||null}catch(e){return null}}
+const hist=[];let speak=!!ST.aiSpeak,rec=null,busy=false;
+function say(t){if(!speak||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=(ST.lang==="hi")?"hi-IN":"en-IN";speechSynthesis.speak(u)}catch(e){}}
+function put(who,t){const l=q$("#kal");if(!l)return;const p=document.createElement("div");p.className="km "+who;p.textContent=t;l.append(p);l.scrollTop=l.scrollHeight}
+async function send(text){text=(text||"").trim();if(!text||busy)return;busy=true;put("u",text);hist.push({r:"user",t:text});let a=null;try{a=local(text)}catch(e){a=null}
+if(a==null){put("b","…");const l=q$("#kal"),w=l.lastChild;a=await remote(text);w.remove();if(a==null)a="I can do things like: \"What is today's tithi?\", \"When is Diwali?\", \"Remind me to call mom tomorrow at 5 pm\", \"Set an alarm at 6:30 am\", \"Add birthday of Riya on 12 March\", \"Note: bought a car\", \"What is on tomorrow?\". For open questions I need the AI server switched on (see Settings)."}
+put("b",a);hist.push({r:"assistant",t:a});say(a);busy=false}
+function mount(){if(q$("#kab"))return;const st=document.createElement("style");st.textContent="#kab{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;width:54px;height:54px;border-radius:50%;border:0;background:#B45A0C;color:#fff;font-size:24px;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}#kap{position:fixed;right:10px;left:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:420px;margin-left:auto;z-index:61;background:var(--cd);color:var(--tx,inherit);border:1px solid var(--ln);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);display:none;flex-direction:column;max-height:68vh}#kap.on{display:flex}#kap header{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--ln)}#kap header b{flex:1}#kal{flex:1;overflow:auto;padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-height:120px}.km{padding:7px 10px;border-radius:12px;max-width:88%;white-space:pre-wrap;line-height:1.35}.km.u{align-self:flex-end;background:#B45A0C;color:#fff}.km.b{align-self:flex-start;background:rgba(128,128,128,.16)}#kac{display:flex;gap:4px;flex-wrap:wrap;padding:0 10px 6px}#kac button{font-size:12px;padding:3px 8px;border-radius:12px}#kaf{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--ln)}#kaf input{flex:1;min-width:0}@media(min-width:900px){#kab{right:24px;bottom:24px}#kap{right:24px;bottom:90px}}";document.head.append(st);
+const b=document.createElement("button");b.id="kab";b.setAttribute("aria-label","Ask kalaNDR assistant");b.textContent="💬";document.body.append(b);
+const p=document.createElement("div");p.id="kap";p.setAttribute("role","dialog");p.setAttribute("aria-label","kalaNDR assistant");
+p.innerHTML='<header><b>kalaNDR assistant</b><button id="kas" title="Read answers aloud" aria-pressed="false">🔈</button><button id="kax" aria-label="Close">✕</button></header><div id="kal" aria-live="polite"></div><div id="kac"></div><form id="kaf"><input id="kai" autocomplete="off" placeholder="Ask or tell me something…" aria-label="Message"><button type="button" id="kam" title="Speak" aria-label="Speak">🎤</button><button>Send</button></form>';document.body.append(p);
+["What is today's tithi?","Next festivals","What is on tomorrow?","Rahu Kaal today"].forEach(t=>{const c=document.createElement("button");c.type="button";c.textContent=t;c.onclick=()=>send(t);q$("#kac").append(c)});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=q$("#kam"),isApp=!!window.KalAndroid;if(!SR||isApp){mic.title="Voice input is not available in this browser or app yet";mic.onclick=()=>put("b","Voice input is not available here yet. Type your message, or use Chrome on your phone or computer.")}
+else mic.onclick=()=>{if(rec){try{rec.stop()}catch(e){}return}rec=new SR();rec.lang=(ST.lang==="hi")?"hi-IN":"en-IN";rec.interimResults=false;rec.onresult=e=>{const t=e.results[0][0].transcript;q$("#kai").value="";send(t)};rec.onend=()=>{rec=null;mic.textContent="🎤"};rec.onerror=()=>{put("b","I could not hear that. Check the microphone permission and try again.")};mic.textContent="⏺";try{rec.start()}catch(e){rec=null;mic.textContent="🎤"}};
+b.onclick=()=>{p.classList.toggle("on");if(p.classList.contains("on")){if(!q$("#kal").children.length)put("b","Namaste! I am your kalaNDR assistant. Ask about the Panchang or festivals, or tell me to set a reminder, alarm, birthday or note.");q$("#kai").focus()}};
+q$("#kax").onclick=()=>p.classList.remove("on");q$("#kas").onclick=e=>{speak=!speak;ST.aiSpeak=speak;saveST();e.currentTarget.textContent=speak?"🔊":"🔈";e.currentTarget.setAttribute("aria-pressed",speak);if(!speak&&window.speechSynthesis)speechSynthesis.cancel()};q$("#kas").textContent=speak?"🔊":"🔈";
+q$("#kaf").onsubmit=e=>{e.preventDefault();const i=q$("#kai"),t=i.value;i.value="";send(t)}}
+try{mount()}catch(e){}
+try{const u=q$("#kaurl");if(u){u.value=ST.aiUrl||"";q$("#kaurs").onclick=()=>{const v=u.value.trim();if(v&&!/^https:\/\//.test(v)){u.value="";return}ST.aiUrl=v;saveST()}}}catch(e){}
+window.KALAI={ask:send,local,pDate,pTime};
+})();
+// ---- Module H: follow the device location ----
+(function(){
+function setPlace(name,la,lo,tz){const sel=q$("#city");if(!sel)return;let o=[...sel.options].find(x=>x.value===name);if(!o){o=document.createElement("option");o.textContent=name;o.dataset.auto="1";sel.insertBefore(o,sel.firstChild)}
+sel.value=name;q$("#lat").value=(+la).toFixed(2);q$("#lon").value=(+lo).toFixed(2);q$("#tz").value=tz;try{render()}catch(e){}}
+async function nameOf(la,lo){try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),4500);const r=await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+la+"&longitude="+lo+"&localityLanguage=en",{signal:ctl.signal});clearTimeout(to);const j=await r.json();return j.city||j.locality||j.principalSubdivision||""}catch(e){return""}}
+function autoLoc(force){if(!navigator.geolocation)return;if(!force&&ST.locManual)return;
+navigator.geolocation.getCurrentPosition(async p=>{const la=p.coords.latitude,lo=p.coords.longitude,tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata";
+const prev=ST.locAuto;if(prev&&Math.abs(prev.la-la)<0.05&&Math.abs(prev.lo-lo)<0.05&&!force)return;
+const nm=(await nameOf(la,lo))||"My location";ST.locAuto={la,lo,nm};ST.locManual=false;try{saveST()}catch(e){}setPlace(nm,la,lo,tz);
+try{if(ST.rgDone&&ST.reg&&ST.reg.follow!==false){const r=await regionFromCoords(la,lo);if(r.cc&&(r.cc!==ST.reg.cc||(r.cc==="IN"&&r.st&&r.st!==ST.reg.st))){ST.reg=Object.assign({},ST.reg,{cc:r.cc,st:r.cc==="IN"?(r.st||ST.reg.st):""});profileChanged()}}}catch(e){}
+},()=>{},{enableHighAccuracy:false,timeout:12000,maximumAge:6e5})}
+// a person who picks a place by hand keeps it
+["city","lat","lon"].forEach(i=>{const e=q$("#"+i);if(e)e.addEventListener("change",ev=>{if(ev.isTrusted){ST.locManual=true;try{saveST()}catch(x){}}})});
+const g=q$("#geo");if(g)g.addEventListener("click",()=>setTimeout(()=>{ST.locManual=false;try{saveST()}catch(x){}autoLoc(true)},0));
+// show the last known place at once, then refresh from the device
+try{if(ST.locAuto&&!ST.locManual){setPlace(ST.locAuto.nm,ST.locAuto.la,ST.locAuto.lo,Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata")}}catch(e){}
+setTimeout(()=>{try{autoLoc(false)}catch(e){}},1500);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)try{autoLoc(false)}catch(e){}});
+window.KALLOC={autoLoc,setPlace};
+})();
 window.KAL={profileChanged,regionFromCoords,rescan,dayData,shareText,drawCard,nearestIN,normState,regReset,lc:()=>LC};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 window.addEventListener("storage",e=>{if(e.key==="panchang-settings")try{const n=JSON.parse(e.newValue||"{}");ST.reg=n.reg;ST.com=n.com;ST.rgDone=n.rgDone;regReset();ensureCard();sumSet();rescan()}catch(x){}});
