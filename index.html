@@ -1155,15 +1155,11 @@ const SLIDES=[
 {t:"In your language",s:"Hindi and more. Change the language any time and the whole app, including readings and cards, follows.",v:()=>`<div class="obchips">${["हिन्दी","English","தமிழ்","తెలుగు","বাংলা","मराठी","ગુજરાતી","ਪੰਜਾਬੀ","ಕನ್ನಡ","മലയാളം"].map((c,i)=>`<span style="--d:${.12+i*.16}s">${c}</span>`).join("")}</div>`},
 {t:"Everything calm, in one place",s:"Reminders, weather, eclipses, backup and a private PIN lock. You choose what to show, and we hide the rest.",v:()=>`<div class="obic">${["⏰ Reminders","🌦️ Weather","🕒 Choghadiya","🌘 Eclipses","💾 Backup","🔒 PIN lock"].map((c,i)=>`<span style="--d:${.1+i*.14}s">${c}</span>`).join("")}</div>`}];
 
-// ---- intro music: soft tanpura-style drone and gentle bells, made in the browser (no file, no copyright) ----
-const OBM={ctx:null,g:null,oscs:[],iv:0,on:false};window.OBM=OBM;
-function obmStart(){if(ST.obm===0||OBM.on)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!OBM.ctx)OBM.ctx=new AC();const c=OBM.ctx;if(c.state==="suspended")c.resume();if(c.state!=="running"&&c.state!=="suspended")return;
-const g=c.createGain();g.gain.value=0;g.connect(c.destination);g.gain.linearRampToValueAtTime(.22,c.currentTime+3);OBM.g=g;OBM.oscs=[];
-[[146.83,.5],[220,.35],[293.66,.3],[73.42,.4]].forEach(([f,v],i)=>{const o=c.createOscillator(),og=c.createGain(),l=c.createOscillator(),lg=c.createGain();o.type=i%2?"sine":"triangle";o.frequency.value=f;o.detune.value=(i-1.5)*4;og.gain.value=v*.35;l.frequency.value=.15+i*.07;lg.gain.value=v*.12;l.connect(lg);lg.connect(og.gain);o.connect(og);og.connect(g);o.start();l.start();OBM.oscs.push(o,l)});
-const SC=[293.66,329.63,369.99,440,493.88,587.33,493.88,440,369.99,329.63],seq=[0,2,4,2,1,3,5,3,2,0,4,6,5,3,2,1];let n=0;
-const bell=()=>{if(!OBM.on||c.state!=="running")return;const f=SC[seq[n++%seq.length]%SC.length],t=c.currentTime,o=c.createOscillator(),e=c.createGain(),o2=c.createOscillator(),e2=c.createGain();o.type="sine";o.frequency.value=f;o2.type="sine";o2.frequency.value=f*2.76;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.16,t+.02);e.gain.exponentialRampToValueAtTime(.0008,t+2.6);e2.gain.setValueAtTime(0,t);e2.gain.linearRampToValueAtTime(.04,t+.01);e2.gain.exponentialRampToValueAtTime(.0005,t+1);o.connect(e);e.connect(g);o2.connect(e2);e2.connect(g);o.start(t);o2.start(t);o.stop(t+2.8);o2.stop(t+1.2)};
-OBM.on=true;bell();OBM.iv=setInterval(bell,1900)}catch(e){}}
-function obmStop(fast){try{OBM.on=false;clearInterval(OBM.iv);const c=OBM.ctx,g=OBM.g;if(c&&g){g.gain.cancelScheduledValues(c.currentTime);g.gain.setValueAtTime(g.gain.value,c.currentTime);g.gain.linearRampToValueAtTime(0,c.currentTime+(fast?.15:1.2));const os=OBM.oscs;setTimeout(()=>{os.forEach(o=>{try{o.stop()}catch(e){}});try{g.disconnect()}catch(e){}},fast?250:1400)}OBM.oscs=[];OBM.g=null}catch(e){}}
+// ---- intro music: instrumental sitar, flute and tanpura (intro.mp3, created for kalaNDR) ----
+const OBM={a:null,on:false,fi:0};window.OBM=OBM;
+function obmFade(to,ms,done){clearInterval(OBM.fi);const a=OBM.a;if(!a)return;const from=a.volume,st=Date.now();OBM.fi=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);try{a.volume=from+(to-from)*k}catch(e){}if(k>=1){clearInterval(OBM.fi);if(done)done()}},40)}
+function obmStart(){if(ST.obm===0||OBM.on)return;try{if(!OBM.a){const a=new Audio("intro.mp3");a.loop=true;a.preload="auto";a.volume=0;OBM.a=a}const a=OBM.a,pr=a.play();if(pr&&pr.then)pr.then(()=>{OBM.on=true;obmFade(.55,2500)}).catch(()=>{OBM.on=false});else{OBM.on=true;obmFade(.55,2500)}}catch(e){}}
+function obmStop(fast){try{OBM.on=false;const a=OBM.a;if(!a)return;obmFade(0,fast?150:1000,()=>{try{a.pause()}catch(e){}})}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&OBM.on)obmStop(true)});
 function onbEl(){let e=q$("#onb");if(!e){e=document.createElement("div");e.id="onb";e.setAttribute("role","dialog");e.setAttribute("aria-label","Welcome to kalaNDR");document.body.append(e)}return e}
 let tourT=null,tourI=0,tourPlay=true;
